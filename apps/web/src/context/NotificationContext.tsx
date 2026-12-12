@@ -185,12 +185,16 @@ export const NotificationProvider: React.FC<{
       }
     };
 
-    connectWebSocket();
+    const isVercel = window.location.hostname.endsWith('.vercel.app');
 
-    // Fallback polling every 30 seconds
+    if (!isVercel) {
+      connectWebSocket();
+    }
+
+    // Fallback polling (lebih cepat di Vercel karena serverless tidak support WebSocket persisten)
     const pollInterval = setInterval(() => {
       fetchNotifications();
-    }, 30000);
+    }, isVercel ? 10000 : 30000);
 
     return () => {
       isSubscribed = false;
