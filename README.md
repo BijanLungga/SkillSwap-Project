@@ -178,10 +178,23 @@ taskkill /PID <NOMOR_PID> /F
 
 ---
 
+## Deployment (Production — Vercel + TiDB Cloud)
+
+Aplikasi ini dikonfigurasi untuk deployment gratis tanpa batas kredit menggunakan **Vercel** (Frontend + Express API Serverless) dan **TiDB Cloud Starter** (MySQL Database):
+
+- Konfigurasi routing & build tersimpan di [`vercel.json`](vercel.json) dan entry point API di [`api/index.js`](api/index.js).
+- **Environment Variable Wajib di Vercel:**
+  - `DATABASE_URL`: Connection string MySQL dari TiDB Cloud (`mysql://USER:PASS@HOST:4000/test?sslaccept=strict`).
+- Pada mode production Vercel, notifikasi menggunakan mekanisme polling otomatis setiap 10 detik sebagai fallback WebSocket.
+
+---
+
 ## Struktur Project
 
 ```text
 SkillSwap-Project/
+├── api/
+│   └── index.js                  # Entry point Serverless Function untuk Vercel
 ├── apps/
 │   ├── api/                      # Backend REST API (Node.js + Express + Prisma)
 │   │   ├── prisma/
@@ -215,6 +228,7 @@ SkillSwap-Project/
 │   └── DevLog.md                 # Log kronologis riwayat pengerjaan proyek
 ├── HowToRun.md                   # Panduan cepat eksekusi aplikasi
 ├── checklist_mvp.md              # Laporan checklist evaluasi Pertemuan 5, 6, & 7
+├── vercel.json                   # Konfigurasi deployment produksi Vercel
 └── README.md                     # Dokumentasi utama repositori
 ```
 
