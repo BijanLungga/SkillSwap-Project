@@ -43,7 +43,7 @@ Time:        4.256 s, estimated 9 s
 - **Deskripsi:** Menunjukkan simulasi kegagalan pada branch `v1.0_dev`, di mana terdapat 1 unit test yang sengaja dibuat gagal dari total 252 tests.
 - **Efek Terhadap Sistem (Poin Inti Jawaban Tugas):**
   1. **Otomatis Menghentikan Pipeline (Build Abort):** Sistem CI (GitHub Actions) mendeteksi kode galat (*exit code non-zero*), sehingga status build otomatis menjadi **Merah / FAILED** (tanda silang X).
-  2. **Membatalkan Proses Deploy (Prevent Deployment):** Karena tahap pengujian gagal, proses auto-deploy ke cloud hosting (Railway) dibatalkan secara otomatis.
+  2. **Membatalkan Proses Deploy (Prevent Deployment):** Karena tahap pengujian gagal, proses auto-deploy ke cloud hosting (Vercel) dibatalkan secara otomatis.
   3. **Lingkungan Produksi Tetap Aman (Zero-Downtime Protection):** Aplikasi yang sedang diakses pengguna/reviewer di internet tidak akan terpengaruh atau mengalami crash, karena server tetap menjalankan versi stabil sebelumnya.
 
 ---
@@ -78,5 +78,5 @@ Ran all test suites.
 
 - **Deskripsi:** Menunjukkan alur otomasi workflow `SkillSwap CI / Automated Testing` di GitHub Actions yang berhasil lolos dengan status **Centang Hijau (Success)** pada branch pengembangan (`v1.0_dev`) maupun branch rilis (`v1.1`).
 - **Efek Terhadap Sistem:**
-  1. **Pemicu Auto Build & Deploy:** Karena seluruh pengujian otomatis di cloud dinyatakan lulus, sistem deployment (Railway) langsung otomatis mengompilasi kode TypeScript backend dan React frontend.
+  1. **Pemicu Auto Build & Deploy:** Karena seluruh pengujian otomatis di cloud dinyatakan lulus, sistem deployment (Vercel) langsung otomatis mengompilasi kode TypeScript backend dan React frontend.
   2. **Aplikasi Siap Diuji (Live):** Versi rilis terbaru langsung aktif secara otomatis di domain publik tanpa perlu upload manual, sehingga reviewer bisa langsung mencoba fitur aplikasi secara online.

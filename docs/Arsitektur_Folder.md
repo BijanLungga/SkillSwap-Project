@@ -14,8 +14,10 @@ SkillSwap-Project/
 │   └── web/                      # Frontend Application (React 18, Vite, Tailwind CSS)
 ├── packages/                     # Pustaka bersama (Shared Code & Types)
 │   └── shared/                   # DTOs, Enums, Type Interfaces (Single Source of Truth)
+├── api/                          # Vercel Serverless Entry Point (Express wrapper)
+│   └── index.js
 ├── docs/                         # Dokumentasi teknis, gaya kode, & DevLog
-├── railway.json                  # Konfigurasi Cloud Container Deployment
+├── vercel.json                   # Konfigurasi Cloud Deployment (Vercel)
 └── package.json                  # Root orchestration & multi-package build scripts
 ```
 
@@ -83,4 +85,4 @@ Berikut adalah alasan teknis dan rasional kenapa memilih struktur folder ini:
 
 ### 4. Build & Deployment yang Bersih (Production-Ready)
 - Menghindari kode frontend dan backend bercampur aduk dalam satu folder.
-- Skrip root `package.json` dapat mengorkestrasi build berantai (`npm run build:api` dan `npm run build:web`) sehingga saat di-deploy ke Railway/VPS, sistem dapat menghasilkan artefak siap pakai yang efisien.
+- Skrip root `package.json` dapat mengorkestrasi build berantai (`npm run build:api` dan `npm run build:web`) sehingga saat di-deploy ke Vercel/VPS, sistem dapat menghasilkan artefak siap pakai yang efisien.
